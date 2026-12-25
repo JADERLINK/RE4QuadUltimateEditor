@@ -1,0 +1,148 @@
+﻿using AProperty.ZDatasets;
+using AProperty.ZDatasets.EFF_Dataset;
+using Archives.Others;
+using Archives.ZFiles.common;
+using Archives.ZNodes;
+using Archives.ZStructs.EFF;
+using GuiControl;
+using Re4QuadSRC;
+using SimpleEndianBinaryIO;
+using SimpleEndianTypes;
+using System;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace Archives.ZFiles.EFF
+{
+
+    public sealed class EffTable0 : EffTableBase<EffTable0_LineEntry>
+    {
+        public EffTable0(ZFile_EFFBLOB_Archive parent) : base(parent)
+        {
+            _ = new Set_Eff_Table_Base_AdvancedProps<EffTable0_LineEntry>(GetLine, GetEntryOrderID, AdvancedProps);
+        }
+
+        protected override void DefineNodeText(ushort ID, Utf8ToWrite text)
+        {
+            if (Globals.TreeNodeInHierarchy && Globals.TreeNodeRenderHexValues && LinesContainsKey(ID))
+            {
+                text.WriteBytesHexWithUnderline(TableLines[ID].Line.AsSpan());
+            }
+            else if (LinesContainsKey(ID))
+            {
+                ushort val1 = TableLines[ID].Line.Value.Offset0x00__EffTable0.GetValue(Endian);
+
+                text.WriteText("$:"u8)
+                .WriteDec((ushort)TableLines[ID].OrderID)
+                .WriteText("  [hx"u8)
+                .WriteHexX2(val1)
+                .WriteText("]  (EFF TABLE 0)   {InID: "u8).WriteDec(ID).WriteText("}"u8);
+            }
+            else
+            {
+                text.WriteText("EFF TABLE 0 Error Internal Line ID "u8).WriteDec(ID);
+            }
+        }
+
+        protected override SysVector4 GetNodeColor(ushort ID)
+        {
+            if (!Globals.RenderFileEFFBLOB)
+            {
+                return MyStyle.NodeColorHided;
+            }
+            return MyStyle.NodeColorEntry;
+        }
+
+        protected override void RemoveLineID(ushort ID)
+        {
+            TableLines.Remove(ID);
+        }
+
+        protected override ushort AddNewLineID(byte initType)
+        {
+            ushort newID = Utils.GetNewIdForNewLine(ref IdForNewLine, () => TableLines);
+            INDEX newEntryOrderID = GetNewValidEntryOrderID();
+
+            byte[] content = new byte[8];
+
+            TableLines.Add(newID, (new EffTable0_LineEntry(newID, Endian, content), newEntryOrderID));
+            return newID;
+        }
+
+        public override IsDataContent GetPropDataSource(ushort LineID)
+        {
+            return new EFF_Table0_DataContent((text) => DefineNodeText(LineID, text), TableLines[LineID].Line, AdvancedProps);
+        }
+
+        protected override ZTreeNodeGroup NodeEFF_Table()
+        {
+            return Parent.MyContainer.NodeEFF_Table0;
+        }
+    }
+
+    public sealed unsafe class EffTable0_LineEntry : Box<My_EFF_Table0_LineStruct>, IZ__Line
+    {
+        private const int MAX_LINE_LENGTH = ZFileConsts.LineArrayLength_EFF_TABLE_0;
+
+        public ushort InternalLineID { get; }
+
+        public Endianness GetEndianness { get; }
+
+        public unsafe EffTable0_LineEntry(ushort InternalLineID, Endianness Endianness, ReadOnlySpan<byte> init)
+        {
+            this.InternalLineID = InternalLineID;
+            GetEndianness = Endianness;
+            Z__SetLine_AnyOffset(0, init);
+        }
+
+        #region full line
+
+        public ReadOnlySpan<byte> AsSpan()
+        {
+            return MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in Value.FullArray[0]), MAX_LINE_LENGTH);
+        }
+
+        public int Z__ReturnLineHasFillMe(Span<byte> fillMe)
+        {
+            for (int i = 0; i < MAX_LINE_LENGTH && i < fillMe.Length; i++)
+            {
+                fillMe[i] = Value.FullArray[i];
+            }
+            return MAX_LINE_LENGTH;
+        }
+
+        public byte[] Z__ReturnLineClone()
+        {
+            byte[] arr = new byte[MAX_LINE_LENGTH];
+            for (int i = 0; i < MAX_LINE_LENGTH; i++)
+            {
+                arr[i] = Value.FullArray[i];
+            }
+            return arr;
+        }
+
+        public int Z__ReturnLine_AnyOffset(int offsetStart, Span<byte> fillMeToGet)
+        {
+            int counter = 0;
+            for (int i = offsetStart, j = 0; i < MAX_LINE_LENGTH && i < offsetStart + fillMeToGet.Length; i++, j++)
+            {
+                fillMeToGet[j] = Value.FullArray[i];
+                counter++;
+            }
+            return counter;
+        }
+
+        public int Z__SetLine_AnyOffset(int offsetStart, ReadOnlySpan<byte> contentToSet)
+        {
+            int counter = 0;
+            for (int i = offsetStart, j = 0; i < offsetStart + contentToSet.Length && i < MAX_LINE_LENGTH; i++, j++)
+            {
+                Value.FullArray[i] = contentToSet[j];
+                counter++;
+            }
+            return counter;
+        }
+
+        #endregion
+    }
+}

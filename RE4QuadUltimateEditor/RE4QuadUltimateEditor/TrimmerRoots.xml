@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="OpenTK.Graphics" preserve="all" />
+  <assembly fullname="OpenTK.Windowing.Desktop" preserve="all" />
+  <assembly fullname="OpenTK.Windowing.Common" preserve="all" />
+</linker>

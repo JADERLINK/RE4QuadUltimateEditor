@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>b870d745-4263-480f-b7e2-2c11ca7fcb3b</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>GuiControl</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\ConsoleLog.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\FilesHeaderPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\AddNewObjPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\ClosingPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\CreditsPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\DeleteSelectedObjPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\MessageDonePopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\MultiSelectEditorPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\OptionsPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\RepackingPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\SearchPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\SelectRoomPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\InfosPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\PopupPanel\SetInAnyOffsetEditorPopup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\RoomsAndProjectsPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\SelectedNodesPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\SubMenuStrip\FileMenuStrip.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\SubMenuStrip\ViewMenuStrip.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\ViewportPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\ViewportToolstrip.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\InspectorPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\MenuStripComponent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\MoveControlPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\Viewport3D.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\ManipulationTarget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\MoveDirection.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\MoveGizmoManager.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\MoveObj.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\MoveObjFlags.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\MoveType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\MoveObjCtrl.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utility\EmbeddedTexture.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utility\ManageImguiINI.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EditorConfig\EditorState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utility\HotkeyHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MyStyle.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MoveCtrlAndGizmo\Gizmo.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utility\UtilityFont.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controls\HierarchyPanel.cs" />
+  </ItemGroup>
+</Project>

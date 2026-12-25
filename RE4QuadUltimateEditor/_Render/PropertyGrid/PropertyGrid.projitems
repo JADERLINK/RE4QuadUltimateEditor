@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>2d6c77a5-2204-44ca-b73e-c8a7e75a3850</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>PropertyGrid</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Container\PropertiesSet.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Explicit\DataComponent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Explicit\ExplicitDrawer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\MultiSelect\MultiSelectionContainer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\MultiSelect\MultiSelectionValueConvert.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Utf8StringEditValue.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Utf8StringReadOnly.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\CheckBoxWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\InsertMode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\LongArrayHexWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\AdvWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\ColorWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\DescriptionTooltip.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\ListWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\ScalarWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Drawers\Widget\Utf8TextWidget.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PropGrid.cs" />
+  </ItemGroup>
+</Project>

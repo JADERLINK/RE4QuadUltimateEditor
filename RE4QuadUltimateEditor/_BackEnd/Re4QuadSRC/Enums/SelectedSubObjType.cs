@@ -1,0 +1,85 @@
+﻿using System;
+
+namespace Re4QuadSRC.Enums
+{
+    [Flags]
+    public enum SelectedSubObjType : ushort
+    {
+        NONE = 0x_00_00, // NADA SELECIONADO
+
+        MAIN_OBJ = 0x_00_01, // OBJETO PRINCIPAL / TRIGGERZONE ALL / CAM POINT
+        
+        __TRIGGERZONE_CORNER_0 = 0x_00_02, // TRIGGERZONE CORNER_0
+        __TRIGGERZONE_CORNER_1 = 0x_00_04, // TRIGGERZONE CORNER_1
+        __TRIGGERZONE_CORNER_2 = 0x_00_08, // TRIGGERZONE CORNER_2
+        __TRIGGERZONE_CORNER_3 = 0x_00_10, // TRIGGERZONE CORNER_3
+        __TRIGGERZONE_WALL_01 =  0x_00_20, // TRIGGERZONE CORNER_0 + CORNER_1
+        __TRIGGERZONE_WALL_12 =  0x_00_40, // TRIGGERZONE CORNER_1 + CORNER_2
+        __TRIGGERZONE_WALL_23 =  0x_00_80, // TRIGGERZONE CORNER_2 + CORNER_3
+        __TRIGGERZONE_WALL_30 =  0x_01_00, // TRIGGERZONE CORNER_3 + CORNER_0
+        __TRIGGERZONE_TOP =      0x_02_00, // PODE SELECIONAR O TOPO DA TRIGGERZONE
+        __TRIGGERZONE_FLOOR =    0x_04_00, // PODE SELECIONAR O CHÃO DA TRIGGERZONE
+        __SPECIAL_ITEM =         0x_08_00, // REPRESENTA O OBJETO DE ITEM
+        __SPECIAL_AURA =         0x_10_00, // REPRESENTA A AURA DO ITEM (TEM UMA POSIÇÃO)
+        __SECOND_OBJ =           0x_20_00, // REPRESENTA O SEGUNDO OBJETO  // REPRESENTA O WALL QUE FICA JUNTO COM O NODE DO POINT DA TRIGGERZONE DA CAM // REPRESENTA ASHLEYZONE
+        __RESERVED_E =           0x_40_00,
+        __RESERVED_F =           0x_80_00,
+
+        //filtros
+        Z_ANY_TRIGGERZONE_PARTS = MAIN_OBJ 
+            | __TRIGGERZONE_CORNER_0 
+            | __TRIGGERZONE_CORNER_1 
+            | __TRIGGERZONE_CORNER_2 
+            | __TRIGGERZONE_CORNER_3 
+            | __TRIGGERZONE_WALL_01
+            | __TRIGGERZONE_WALL_12
+            | __TRIGGERZONE_WALL_23
+            | __TRIGGERZONE_WALL_30
+            | __TRIGGERZONE_TOP
+            | __TRIGGERZONE_FLOOR,
+
+        Z_ANY_DOWN_TZ_PARTS = MAIN_OBJ
+            | __TRIGGERZONE_CORNER_0
+            | __TRIGGERZONE_CORNER_1
+            | __TRIGGERZONE_CORNER_2
+            | __TRIGGERZONE_CORNER_3
+            | __TRIGGERZONE_WALL_01
+            | __TRIGGERZONE_WALL_12
+            | __TRIGGERZONE_WALL_23
+            | __TRIGGERZONE_WALL_30
+            | __TRIGGERZONE_FLOOR,
+
+        Z_ANY_TZ_BLOCK_PARTS = MAIN_OBJ
+            | __TRIGGERZONE_TOP
+            | __TRIGGERZONE_FLOOR,
+
+        Z_ANY_ASHLEYHIDINGZONE_PARTS = __SECOND_OBJ
+            | __TRIGGERZONE_CORNER_0
+            | __TRIGGERZONE_CORNER_1
+            | __TRIGGERZONE_CORNER_2
+            | __TRIGGERZONE_CORNER_3,
+
+        Z_ANY_WALL_PARTS =
+              __TRIGGERZONE_WALL_01
+            | __TRIGGERZONE_WALL_12
+            | __TRIGGERZONE_WALL_23
+            | __TRIGGERZONE_WALL_30,
+
+        Z_ANY_POINT_PARTS =
+              __TRIGGERZONE_CORNER_0
+            | __TRIGGERZONE_CORNER_1
+            | __TRIGGERZONE_CORNER_2
+            | __TRIGGERZONE_CORNER_3,
+
+        Z_ANY_TZ_MAIN_POINTS_WALLS = MAIN_OBJ
+            | __TRIGGERZONE_CORNER_0
+            | __TRIGGERZONE_CORNER_1
+            | __TRIGGERZONE_CORNER_2
+            | __TRIGGERZONE_CORNER_3
+            | __TRIGGERZONE_WALL_01
+            | __TRIGGERZONE_WALL_12
+            | __TRIGGERZONE_WALL_23
+            | __TRIGGERZONE_WALL_30,
+
+    }
+}

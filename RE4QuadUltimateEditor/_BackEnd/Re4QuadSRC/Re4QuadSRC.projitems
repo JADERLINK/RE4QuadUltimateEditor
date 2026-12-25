@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>f025c8ce-5350-46fe-809b-91aeca4a8f1c</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>Re4QuadSRC</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)BitflagPropData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Consts.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ContainerForListBox.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DataBase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\CustomSnakeInBoxAddon.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\EffectEntryTableID.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\GroupType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\IsRe4Version3.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\IsRe4Version4.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\IsRe4VersionBLK.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\QuadCustomPointStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\RefInteractionType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\SelectedSubObjType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\SpecialFileFormat.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\SpecialType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Enums\TriggerZoneCategory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FileManagementMenu.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FileManager.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Globals.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Lang\LangText.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ListBoxPropData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MultiFileManager.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utils.cs" />
+  </ItemGroup>
+</Project>

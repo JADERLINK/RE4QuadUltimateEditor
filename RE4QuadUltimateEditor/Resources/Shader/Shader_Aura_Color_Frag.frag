@@ -1,0 +1,15 @@
+#version 330 core
+
+out vec4 outputColor;
+
+in vec2 texCoord;
+
+uniform vec4 mColor;
+uniform sampler2D texture0;
+
+void main()
+{
+    vec4 texColor = texture(texture0, texCoord) * mColor;
+    if(texColor.a <= 0.02) { discard; }
+    outputColor = texColor;
+}

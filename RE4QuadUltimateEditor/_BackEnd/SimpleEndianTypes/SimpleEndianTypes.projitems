@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>bffb97e8-8f14-429a-92a4-2415a82837cc</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>SimpleEndianTypes</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)AnyNumber.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BigTypes\Int64Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BigTypes\Int32Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BigTypes\Int16Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BigTypes\UInt64Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BigTypes\UInt32Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BigTypes\UInt16Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ByteArray2.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ByteArray3.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ByteArray4.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ByteArray8.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\IFantasy.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\BaseType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubBig\SubInt64Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubBig\SubInt32Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubBig\SubUInt16Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubBig\SubInt16Big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubBig\SubUInt64big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubBig\SubUInt32big.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubFloatEnd.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubInt16End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubInt64End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubInt32End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubUInt16End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubUInt64End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FantasyType\SubType\SubUInt32End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FloatEnd.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)IByteArray.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ONFSETID.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)INDEX.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Int16End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Int32End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Int64End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)RgbaPixel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ufloat.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UInt16End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UInt32End.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UInt64End.cs" />
+  </ItemGroup>
+</Project>

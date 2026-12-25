@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>a9d4d32a-8995-4194-a84a-d05dc1881fc2</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>AProperty</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\common\FakeFieldInfo.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\common\Get_Final_Prop_LineArray_DisplayName.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\common\PrepropUtils.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_BLK\Preprop_BLK_Table1.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_BLK\Preprop_BLK_Table2.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_BLK\Preprop_BLK_Table3.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_SUB_OBJECT.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_CAMERA_OBJECT.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_Table4.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_Table3.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_Table2.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_Table1.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_CAM\Preprop_CAM_TRIGGERZONE_POINT.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_DSE.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EAR.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable9.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable6.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable4.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable3.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable2.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable1.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTable0.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTableEffectEntry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EFF\Preprop_EffTableEffectGroup.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_EMI.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_ESE.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_ESL.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_ETS.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_FSE.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_LIT_Entry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_LIT_Group.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_QuadCustom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_SAR.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GeneratePreProp\Preprop_Special.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManageProp\CommonAdvancedProps.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManageProp\FuncContainer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManageProp\IGetBoxAndEndian.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManageProp\OneGetBoxAndEndian.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\BLK_Dataset\My_BLK_Table1_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\BLK_Dataset\My_BLK_Table3_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\BLK_Dataset\My_BLK_Table2_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_SUB_OBJECT_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_CAMERA_OBJECT_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_TRIGGERZONE_POINT_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_Table4_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_Table3_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_Table2_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\CAM_Dataset\My_CAM_Table1_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table0_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table1_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table2_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table3_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table4_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table6_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_Table9_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_TableEffectEntry_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\EFF_Dataset\EFF_TableEffectGroup_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\IContentRequiredMethods.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\IsDataContent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_DSE_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_EAR_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_EMI_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_ESE_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_ESL_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_ETS_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_FSE_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_LIT_Entry_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_LIT_Group_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_SAR_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\My_Special_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZDatasets\QuadCustom_Dataset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ManageProp\GenerateProperty.cs" />
+  </ItemGroup>
+</Project>

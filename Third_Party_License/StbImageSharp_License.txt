@@ -1,0 +1,3 @@
+https://github.com/StbSharp/StbImageSharp
+https://www.nuget.org/packages/StbImageSharp
+License: Public Domain

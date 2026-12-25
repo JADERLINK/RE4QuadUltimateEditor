@@ -1,0 +1,257 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using ViewerBase;
+using System.IO;
+using JADERLINK_MODEL_VIEWER.src.Nodes;
+using TPL_PS2_EXTRACT;
+using SHARED_PS2_BIN.EXTRACT;
+using SHARED_2007PS2_SCENARIO_SMD.SCENARIO_EXTRACT;
+using SHARED_PS2_SCENARIO_SMD.SCENARIO_EXTRACT;
+using OpenTK.Mathematics;
+using MyBitmap;
+
+namespace RE4_PS2_MODEL_VIEWER.src
+{
+    public class LoadPs2ScenarioSMD
+    {
+        public Action<TreatedModel> ExternalAddTreatedModel;
+
+        private ModelGroup modelGroup;
+        private ScenarioNodeGroup sng;
+
+        public LoadPs2ScenarioSMD(ModelGroup modelGroup, ScenarioNodeGroup sng)
+        {
+            this.modelGroup = modelGroup;
+            this.sng = sng;
+        }
+
+        public void LoadScenario(string SmdPath)
+        {
+            FileInfo fileInfo = new FileInfo(SmdPath);
+            Stream smdStream = null;
+
+            Dictionary<int, PS2BIN> BinDic = null;
+            SMDLine[] SmdLines = null;
+            TplExtras extras = new TplExtras();
+
+            try
+            {
+                uint binOffset = 0;
+                uint tplOffset = 0;
+
+                smdStream = fileInfo.OpenRead();
+                SmdLines = SmdExtract2007PS2.Extract(smdStream, out _, out binOffset, out tplOffset);
+
+                CounterBinTpl.Calc(SmdLines, out int BinFilesCount, out int TplFilesCount);
+
+                Extract_BIN_Inside_SMD_PS2 extract_BIN_Inside_SMD_PS2 = new Extract_BIN_Inside_SMD_PS2();
+                Extract_BIN_Content_PS2_ALT extract_BIN_Content_PS2_ALT = new Extract_BIN_Content_PS2_ALT();
+                extract_BIN_Inside_SMD_PS2.ToExtractBin = extract_BIN_Content_PS2_ALT.ToExtractBin;
+                extract_BIN_Inside_SMD_PS2.ExtractBINs(smdStream, binOffset, BinFilesCount);
+                BinDic = extract_BIN_Content_PS2_ALT.BIN_DIC;
+
+                Extract_TPL_Inside_SMD_PS2 extract_TPL_Inside_SMD_PS2 = new Extract_TPL_Inside_SMD_PS2();
+                extract_TPL_Inside_SMD_PS2.ToFileTpl = extras.ToFileTpl;
+                extract_TPL_Inside_SMD_PS2.ExtractTPLs(smdStream, tplOffset, TplFilesCount);
+
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                smdStream?.Close();
+            }
+
+            if (SmdLines != null && SmdLines.Length != 0)
+            {
+                string Nodekey = "SCENARIOSMD";
+
+                var node = sng.Nodes.Find(Nodekey, false).FirstOrDefault();
+                ((NodeItem)node)?.Responsibility.ReleaseResponsibilities();
+                node?.Remove();
+
+                string smdName = fileInfo.Name.ToUpperInvariant();
+                SmdGroup smdGroup = new SmdGroup(smdName);
+
+                for (int i = 0; i < SmdLines.Length; i++)
+                {
+                    SmdEntry entry = new SmdEntry();
+                    entry.SMD_ID = i;
+                    entry.BIN_ID = SmdLines[i].BinFileID;
+                    entry.SMX_ID = SmdLines[i].SmxID;
+                    PreFix fix = new PreFix();
+                    fix.Angle = new Vector3(SmdLines[i].AngleX, SmdLines[i].AngleY, SmdLines[i].AngleZ);
+                    fix.Position = new Vector3(SmdLines[i].PositionX / 100.0f, SmdLines[i].PositionY / 100.0f, SmdLines[i].PositionZ / 100.0f);
+                    fix.Scale = new Vector3(SmdLines[i].ScaleX, SmdLines[i].ScaleY, SmdLines[i].ScaleZ);
+                    entry.Fix = fix;
+                    smdGroup.SmdEntries.Add(i, entry);
+                }
+
+                modelGroup.AddSmdGroup(smdGroup);
+
+                ResponsibilityContainer RContainer = new ResponsibilityContainer();
+                SMD_Representation smd_representation = new SMD_Representation(smdName);
+                ScenarioSmdResponsibility smdResponsibility = new ScenarioSmdResponsibility(modelGroup, smd_representation);
+                RContainer.Add(smdResponsibility);
+
+                // TPL
+                if (extras.TplCount != 0)
+                {
+                    MatTexGroup_Representation mat_representation = new MatTexGroup_Representation(TplExtras.ScenarioTPL);
+                    MatTexGroupResponsibility matTexResponsibility = new MatTexGroupResponsibility(modelGroup, mat_representation);
+                    RContainer.Add(matTexResponsibility);
+
+                    MatTexGroup matTexGroup = new MatTexGroup(TplExtras.ScenarioTPL);
+                    LoadPs2Tpl.PopulateMatTexGroup(ref matTexGroup, extras.TplCount, TplExtras.ScenarioTPL);
+                    modelGroup.AddMatTexGroup(matTexGroup);
+
+                    // texturas
+                    foreach (var texId in extras.textureDic.Keys)
+                    {
+                        TEX_Representation tex_representation = new TEX_Representation(texId, new List<string>() { texId });
+                        TextureGroupResponsibility textureGroupResponsibility = new TextureGroupResponsibility(modelGroup, tex_representation);
+                        RContainer.Add(textureGroupResponsibility);
+                    }
+
+                    // GL das texturas
+                    modelGroup.AddTextureRef(extras.textureDic);
+                } 
+
+                //== bins
+                if (BinDic != null)
+                {
+                    foreach (var item in BinDic)
+                    {
+                        var binkey = Nodekey + "_" + item.Key.ToString();
+
+                        OBJ_Representation obj_representation = new OBJ_Representation(binkey);
+                        ModelResponsibility modelResponsibility = new ModelResponsibility(modelGroup, obj_representation);
+                        RContainer.Add(modelResponsibility);
+                        MaterialGroup_Representation materialGroup_Representation = new MaterialGroup_Representation(binkey);
+                        MaterialGroupResponsibility materialGroupResponsibility = new MaterialGroupResponsibility(modelGroup, materialGroup_Representation);
+                        RContainer.Add(materialGroupResponsibility);
+
+                        MatLinker matLinker = new MatLinker(binkey, TplExtras.ScenarioTPL);
+                        MaterialGroup materialGroup = new MaterialGroup(binkey);
+
+                        TreatedModel treatedModel = new TreatedModel(binkey);
+                        treatedModel.BIN_ID = item.Key;
+
+                        var uhdBin = item.Value;
+
+                        //adicina as vertices
+                        LoadPs2BinModel.PopulateTreatedModel(ref treatedModel, ref uhdBin, binkey);
+
+                        //materialGroup
+                        LoadPs2BinModel.PopulateMaterialGroup(ref materialGroup, ref uhdBin);
+
+                        // calculo Boundary do objeto.
+                        BoundaryCalculation.TreatedModel(ref treatedModel);
+
+                        //armazena o modelo em local externo
+                        ExternalAddTreatedModel?.Invoke(treatedModel);
+
+                        //------------------
+                        // adicionar o modelo para renderização
+                        modelGroup.AddModel(treatedModel);
+                        modelGroup.AddMaterialGroup(materialGroup);
+                        modelGroup.MatLinkerDic[binkey] = matLinker;
+                    }
+                }
+
+                NodeScenario nodeScenario = new NodeScenario();
+                nodeScenario.Name = Nodekey;
+                nodeScenario.Text = smdName + " | Scenario SMD";
+                nodeScenario.Responsibility = RContainer;
+                sng.Nodes.Add(nodeScenario);
+            }
+
+        }
+    
+    
+        private class TplExtras
+        {
+            public int TplCount { get; private set; }
+            public Dictionary<string, SimpleBitmap> textureDic { get; private set; }
+
+            public const string ScenarioTPL = "SCENARIOTPL";
+
+            public TplExtras() 
+            {
+              textureDic = new Dictionary<string, SimpleBitmap>();
+            }
+
+            public void ToFileTpl(Stream fileStream, long tplOffset, long endOffset, int tplFileID)
+            {
+                if (tplFileID != 0)
+                {
+                    return;
+                }
+
+                TplImageHeader[] Tihs = null;
+                TplExtractHeaders Teh = null;
+                BinaryReader br = null;
+
+                try
+                {
+                    br = new BinaryReader(fileStream);
+                    Teh = new TplExtractHeaders(br, tplOffset);
+                    var Header = Teh.MainReader();
+                    Tihs = Teh.Extract(Header.TplCount, Header.StartOffset);
+                    TplCount = (int)Header.TplCount;
+                }
+                catch (Exception)
+                {
+                }
+
+                if (Teh != null && Tihs != null && br != null)
+                {
+
+                    //texturas
+                    Dictionary<string, SimpleBitmap> itextureDic = new Dictionary<string, SimpleBitmap>();
+                    LoadPs2Tpl.GetImages(ref itextureDic, ref Tihs, ref br, tplOffset, ScenarioTPL, false);
+                    textureDic = itextureDic;
+                }
+
+            }
+
+        }
+
+        private class Extract_BIN_Content_PS2_ALT
+        {
+            public Dictionary<int, PS2BIN> BIN_DIC { get; private set; }
+
+            public Extract_BIN_Content_PS2_ALT()
+            {
+                BIN_DIC = new Dictionary<int, PS2BIN>();
+            }
+
+            public long ToExtractBin(int BinID, Stream fileStream, long StartOffset)
+            {
+                long endOffset = StartOffset;
+
+                if (StartOffset > 0)
+                {
+                    try
+                    {
+                        var bin = BINdecoder.Decode(fileStream, StartOffset, out endOffset);
+                        BIN_DIC.Add(BinID, bin);
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+
+                return endOffset;
+            }
+
+        }
+    }
+
+   
+
+
+}
